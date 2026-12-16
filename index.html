@@ -789,7 +789,15 @@ function updateDimensions(){
     label(oa,ob,`後 ${params.rearOverhang.toFixed(2)}`,'#b45309')+
     label(oc,od,`前 ${params.frontOverhang.toFixed(2)}`,'#b45309');
 }
+// 「操作対象車」「車路」の文字と白い矢印は、車を出発位置から一度動かしたら消す（リセットで再表示）。
+let sceneLabelsHidden=false;
+function syncSceneLabels(){
+  if(!sceneLabelsHidden){const r=rearAxleForBodyCenter(start.x,start.y,start.angle);
+    if(Math.abs(rearX-r.x)>0.5||Math.abs(rearY-r.y)>0.5||Math.abs(angle-start.angle)>1e-6)sceneLabelsHidden=true;}
+  for(const id of ['slotLabel','roadLabel','roadArrow'])document.getElementById(id).setAttribute('visibility',sceneLabelsHidden?'hidden':'visible');
+}
 function updateDisplay(){
+  syncSceneLabels();
   const center=vehicleCenter(), g=vehicleGeometry();
   car.setAttribute('transform',`translate(${rearX} ${rearY}) rotate(${-angle*180/Math.PI})`);
   // 描画寸法・車軸位置を入力パラメータに追従させる
@@ -1040,6 +1048,7 @@ document.getElementById('reset').addEventListener('click',()=>{
   warn(isCust()?'自由配置を新規の状態に戻しました。「＋」で車や壁を置いてください。':'位置とサイズをリセットしました。周囲を確認してください。','#26733b');updateDisplay();
 });
 function resetPose(){
+  sceneLabelsHidden=false;   // 出発位置に戻したら「操作対象車」「車路」と矢印を再表示する
   hist.length=0;clearTrail();
   angle=start.angle;const r=rearAxleForBodyCenter(start.x,start.y,start.angle);rearX=r.x;rearY=r.y;movement=0;steering=0;playingPath=false;scrubPos=0;stepView=false;
   clearRec();invalidatePlan();
