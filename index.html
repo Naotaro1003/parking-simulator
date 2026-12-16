@@ -114,10 +114,25 @@ button.selected{outline:3px solid #f5c45b}
 
 /* v41 mobile: no horizontal overflow, fixed control dock */
 #parkStyle{max-width:100%;min-width:0}
+#parkStyle[hidden]{display:none!important}
+.scene-pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.scene-pick select{max-width:100%;min-width:0}
+#sceneSub[hidden]{display:none!important}
+.more-set{font-size:14px}
+.more-set>summary{cursor:pointer;font-weight:650;color:#4a5668;padding:6px 2px;list-style-position:inside}
+html.dark .more-set>summary{color:#aeb8c6}
+.more-set .more-body{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;padding:4px 0 2px}
 @media(max-width:760px){
  html,body{overflow-x:clip}
  .toolbar{flex-direction:column;align-items:stretch;gap:6px}
- #parkStyle{width:100%;box-sizing:border-box}
+ #parkStyle,.scene-pick select{width:100%;box-sizing:border-box}
+ .scene-pick{flex-direction:column;align-items:stretch;gap:6px}
+ /* スマホ縦：「場面」「車種」の見出しを選択肢の左に並べて、図が早く見えるようにする */
+ .toolbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center}
+ .toolbar>*{grid-column:1/-1}
+ .toolbar>label[for=sceneCat],.toolbar>label[for=vehPreset]{grid-column:1}
+ .toolbar>.scene-pick,.toolbar>#vehPreset{grid-column:2}
+ .toolbar>label[for=sceneCat]{align-self:start;padding-top:9px}
  body.dock-on{padding-bottom:156px}
  #viewPanel.stick{align-self:start;top:0;border-radius:0 0 14px 14px;margin-bottom:8px}
  #viewPanel.stick #parking{max-height:calc(100vh - 290px);width:auto;max-width:100%;display:block;margin:0 auto}
@@ -204,7 +219,9 @@ html.dark .guide-tip{background:#222b38;color:#c3cddb}
  h1{font-size:16px;margin:0}
  .intro,#modeNote{display:none}
  .toolbar{flex-direction:row!important;align-items:center!important;flex-wrap:wrap;padding:4px 10px;margin-bottom:6px;gap:8px}
- #parkStyle{width:auto!important;max-width:46vw;padding:5px}
+ .toolbar{display:flex!important}
+ .scene-pick{flex-direction:row!important}
+ .scene-pick select{width:auto!important;max-width:30vw;padding:5px}
  .sub-l{display:none}
  #passBox{font-size:13px!important;white-space:nowrap}
  .panel>h2,.cockpit-title span:first-child{display:none}
@@ -261,8 +278,19 @@ html.dark .about{color:#b8c3d2}html.dark .about details{background:#1c222c;borde
 
   <section class="toolbar">
     
-    <label for="parkStyle">場面</label>
-    <select id="parkStyle">
+    <label for="sceneCat">場面</label>
+    <span class="scene-pick">
+      <select id="sceneCat" aria-label="場面の種類">
+        <option value="perp">車庫入れ（直角の駐車場）</option>
+        <option value="para">縦列駐車</option>
+        <option value="ang">斜め駐車（サービスエリアなど）</option>
+        <option value="uturn">Uターン（交差点）</option>
+        <option value="custom">自由配置（自分で道路をつくる）</option>
+      </select>
+      <select id="sceneSub" aria-label="出庫・入庫の種類"></select>
+    </span>
+    <!-- 場面の本体（プログラムはこの値を使う）。画面には上の2つの選択肢を表示する -->
+    <select id="parkStyle" hidden aria-hidden="true" tabindex="-1">
       <optgroup label="出庫（駐車枠から出る）">
         <option value="front">前向き駐車（バックで出庫）</option>
         <option value="back">後ろ向き駐車（前進で出庫）</option>
@@ -295,6 +323,7 @@ html.dark .about{color:#b8c3d2}html.dark .about details{background:#1c222c;borde
       <option value="kei">軽自動車</option>
       <option value="custom">カスタム（手動調整）</option>
     </select>
+    <details id="moreSet" class="more-set"><summary>その他の設定</summary><div class="more-body">
     <label id="passBox" style="display:flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="passThru"> ぶつかっても走り続ける<span class="sub-l">（ぶつかった所を赤く表示）</span></label>
     <span id="uBox" hidden style="display:none;align-items:center;gap:10px;flex-wrap:wrap">
       <label>対向車線 <select id="uOpp"><option value="1">1車線</option><option value="2" selected>2車線</option><option value="3">3車線</option></select></label>
@@ -307,6 +336,7 @@ html.dark .about{color:#b8c3d2}html.dark .about details{background:#1c222c;borde
       <input type="number" id="sideGap" min="0.3" max="2.5" step="0.1" value="0.7" style="width:64px"> m</label>
     <label id="angBox" hidden style="display:none;align-items:center;gap:6px">駐車枠の角度（車路に対して）
       <input type="number" id="angDeg" min="40" max="60" step="5" value="45" style="width:60px"> °</label>
+    </div></details>
     <div id="custBox" hidden>
       <div class="crow"><b>置く：</b>
         <button type="button" data-add="car">＋ 停車中の車</button><button type="button" data-add="wall">＋ 壁・塀</button><button type="button" data-add="building">＋ 建物</button><button type="button" data-add="pole">＋ ポール・柱</button>
@@ -1152,6 +1182,29 @@ parkStyle.addEventListener('change',()=>{
   if(hadSteps)warn(warning.textContent+'（手順入力の内容は消去しました。）',warning.style.color);
   updateDisplay();
 });
+// ---- 場面の2段階選択（大きな分類 → 出庫・入庫などの種類）。選んだ値を隠れた #parkStyle に渡す ----
+const SCENES={
+  perp:[['front','出庫：前向き駐車→バックで出る'],['back','出庫：後ろ向き駐車→前進で出る'],['enter','入庫：通路から枠に入れる']],
+  para:[['paraIn','入庫：前後の車の間に入れる'],['paraOut','出庫：前後の車の間から出る']],
+  ang:[['angUpFront','出庫：上の枠・前向き→バックで出る'],['angUpBack','出庫：上の枠・後ろ向き→前進で出る'],['angDownFront','出庫：下の枠・前向き→バックで出る'],['angDownBack','出庫：下の枠・後ろ向き→前進で出る'],['angIn','入庫：通路から枠に入れる']],
+  uturn:[['uturn','右折レーンからUターン']],
+  custom:[['custom','好きな位置に車や壁を置いて走る']]};
+const sceneCat=document.getElementById('sceneCat'), sceneSub=document.getElementById('sceneSub');
+function fillSceneSub(cat,val){
+  const list=SCENES[cat];
+  sceneSub.innerHTML=list.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+  sceneSub.value=list.some(([v])=>v===val)?val:list[0][0];
+  sceneSub.hidden=list.length<2;
+}
+function syncScenePicker(){
+  const v=parkStyle.value, cat=Object.keys(SCENES).find(k=>SCENES[k].some(([x])=>x===v))||'perp';
+  sceneCat.value=cat;fillSceneSub(cat,v);
+}
+function chooseScene(v){if(parkStyle.value===v)return;parkStyle.value=v;parkStyle.dispatchEvent(new Event('change'));}
+sceneCat.addEventListener('change',()=>{fillSceneSub(sceneCat.value);chooseScene(sceneSub.value);});
+sceneSub.addEventListener('change',()=>chooseScene(sceneSub.value));
+parkStyle.addEventListener('change',syncScenePicker);
+syncScenePicker();
 for(const [id,fn] of [['uOpp',v=>{uOpp=parseInt(v)||2;}],['uLane',v=>{uLane=Math.max(2.75,Math.min(3.75,parseFloat(v)||3.25));}],['uMedian',v=>{uMedian=Math.max(0,Math.min(4,parseFloat(v)||0));}]]){
   document.getElementById(id).addEventListener('change',e=>{fn(e.target.value);if(id==='uLane')e.target.value=uLane.toFixed(2);if(id==='uMedian')e.target.value=uMedian;
     if(isU()){UG=uGeom();VIEW_W=UG.W;Object.assign(start,startPoseFor('uturn'));resetPose();applyRoad();updateDisplay();}});
@@ -2241,7 +2294,7 @@ syncPreset();
   function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
   function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   // mode
-  function paintMode(){const simple=root.classList.contains('simple');$('modeBtn').textContent='表示：'+(simple?'かんたん':'詳細');$('modeBtn').setAttribute('aria-pressed',simple?'false':'true');if(typeof updateSceneHelp==='function')updateSceneHelp();}
+  function paintMode(){const simple=root.classList.contains('simple');{const ms=document.getElementById('moreSet');if(ms)ms.open=!simple;}$('modeBtn').textContent='表示：'+(simple?'かんたん':'詳細');$('modeBtn').setAttribute('aria-pressed',simple?'false':'true');if(typeof updateSceneHelp==='function')updateSceneHelp();}
   $('modeBtn').addEventListener('click',()=>{root.classList.toggle('simple');put('parkSimModeV1',root.classList.contains('simple')?'simple':'detail');paintMode();});
   paintMode();
   // theme
