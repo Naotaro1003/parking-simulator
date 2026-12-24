@@ -1,0 +1,33 @@
+/* 運営者情報・プライバシーポリシーなど、読み物ページ共通のスタイル */
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef1f5;color:#202733;line-height:1.85}
+a{color:#2f62b0}
+.site-head{background:#fff;border-bottom:1px solid #d9dee7}
+.site-head .in{max-width:860px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.site-name{font-weight:800;font-size:17px;color:#17243a;text-decoration:none}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.site-nav a{text-decoration:none}
+.site-nav a[aria-current=page]{font-weight:700;text-decoration:underline}
+.doc{max-width:860px;margin:18px auto;padding:22px 20px;background:#fff;border:1px solid #d9dee7;border-radius:14px;font-size:15px}
+.doc h1{font-size:clamp(21px,3vw,26px);margin:0 0 12px;line-height:1.4}
+.doc h2{font-size:18px;margin:28px 0 6px;padding-bottom:4px;border-bottom:1px solid #e1e6ed}
+.doc ul,.doc ol{padding-left:1.4em}
+.doc table{border-collapse:collapse;width:100%;font-size:14px}
+.doc th,.doc td{border:1px solid #d9dee7;padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:#f4f6f9;white-space:nowrap;width:1%}
+.cta{display:inline-block;margin:8px 0;padding:11px 20px;border-radius:999px;background:#4778c6;color:#fff;font-weight:700;text-decoration:none}
+.note{color:#5b6677;font-size:13px}
+.site-foot{max-width:860px;margin:10px auto 28px;padding:12px 16px 0;color:#6b7686;font-size:12px;text-align:center}
+.site-foot nav{margin-bottom:6px;font-size:13px}
+html.dark{color-scheme:dark}
+html.dark body{background:#14181f;color:#dfe4ec}
+html.dark a{color:#8db4f0}
+html.dark a.cta{color:#fff}
+html.dark .site-head{background:#1c222c;border-color:#2e3745}
+html.dark .site-name{color:#e8edf5}
+html.dark .doc{background:#1c222c;border-color:#2e3745}
+html.dark .doc h2{border-color:#33404f}
+html.dark .doc th,html.dark .doc td{border-color:#33404f}
+html.dark .doc th{background:#212a36}
+html.dark .note,html.dark .site-foot{color:#8795a8}
+@media(max-width:600px){.doc{margin:10px;padding:18px 14px;border-radius:12px}}
