@@ -256,12 +256,21 @@ html.dark .guide-tip{background:#222b38;color:#c3cddb}
 html.dark .seg{background:#262e3a;border-color:#3a4555}html.dark .seg-label{color:#a3afc0}html.dark .seg button{border-left-color:#3a4555;color:#e6ebf2;background:transparent}html.dark .seg button[aria-pressed=true]{background:#3f6fb5;color:#fff}
 @media(orientation:landscape) and (max-height:520px){.seg button{padding:5px 10px}}
 
-.about{max-width:900px;margin:28px auto 8px;padding:0 4px;color:#3e4958;font-size:14px;line-height:1.8}
+.about{max-width:1560px;margin:22px auto 8px;padding:0 4px;color:#3e4958;font-size:14px;line-height:1.8}
 .about h2{font-size:17px;margin:22px 0 6px}
 .about ol,.about ul{padding-left:1.4em;margin:6px 0}
-.about details{background:#fff;border:1px solid #d9dee7;border-radius:10px;padding:8px 12px;margin:6px 0}
+.about details{background:#f6f8fb;border:1px solid #d9dee7;border-radius:10px;padding:8px 12px;margin:6px 0}
 .about summary{cursor:pointer;font-weight:650}
 .about details p{margin:6px 0 2px}
+/* シミュレーターの下の説明：ほかのパネルと同じ見た目の枠に入れ、ここから「説明」が始まることがわかるようにする */
+.about{background:#fff;border:1px solid #d9dee7;border-radius:14px;padding:20px 26px 24px}
+.about>*{max-width:900px}
+.about-eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;color:#4778c6}
+.about #aboutTtl{font-size:21px;margin:2px 0 10px;padding-bottom:8px;border-bottom:1px solid #e1e6ed}
+html.dark .about-eyebrow{color:#8db4f0}html.dark .about #aboutTtl{border-bottom-color:#33404f}
+.usage-note{margin:2px 0 0;padding:9px 14px;border-left:4px solid #f0a040;border-radius:6px;background:#fff8ec;color:#5b5140;font-size:12.5px;line-height:1.7}
+html.dark .usage-note{background:#241f19;color:#c9bca6}
+@media(max-width:760px){.about{padding:16px 14px 20px;margin-top:18px}.usage-note{margin-top:10px}}
 .support{margin-top:26px;padding:16px 18px;border:1px solid #d9dee7;border-radius:12px;background:#fffaf2}
 .support h2{margin-top:0}
 .support-btn{display:inline-block;margin:4px 0 6px;padding:12px 20px;border-radius:999px;background:#f08032;color:#fff;font-weight:700;text-decoration:none}
@@ -271,8 +280,8 @@ html.dark .support{background:#241f19;border-color:#4a3b2a}
 .foot-nav{margin-bottom:6px;font-size:13px}.foot-nav a,.about a{color:#2f62b0}
 html.dark .foot-nav a,html.dark .about a{color:#8db4f0}
 .about a.support-btn,html.dark .about a.support-btn{color:#fff}
-.site-foot{max-width:900px;margin:18px auto 24px;padding:12px 4px 0;border-top:1px solid #d9dee7;color:#6b7686;font-size:12px;text-align:center}
-html.dark .about{color:#b8c3d2}html.dark .about details{background:#1c222c;border-color:#303a49}html.dark .site-foot{border-top-color:#303a49;color:#8795a8}
+.site-foot{max-width:1560px;margin:18px auto 24px;padding:12px 4px 0;border-top:1px solid #d9dee7;color:#6b7686;font-size:12px;text-align:center}
+html.dark .about{color:#b8c3d2;background:#1c222c;border-color:#2e3745}html.dark .about details{background:#232a35;border-color:#303a49}html.dark .site-foot{border-top-color:#303a49;color:#8795a8}
 </style>
 </head>
 <body>
@@ -546,10 +555,11 @@ html.dark .about{color:#b8c3d2}html.dark .about details{background:#1c222c;borde
     </div>
     </div>
   </div>
-  <p class="small">ご利用にあたって：これは学習用の簡易シミュレーターです。実際の運転の安全や、道路交通法上の可否を保証するものではありません。車体は長方形として接触を判定し、タイヤ・ミラー・車体形状、路面や速度の影響、左右のタイヤの角度差などは再現していません。表示される手順や数値は目安です。実際の運転では目視で安全を確認し、交通ルールに従ってください。</p>
+  <p class="usage-note"><b>ご利用にあたって：</b>これは学習用の簡易シミュレーターです。実際の運転の安全や、道路交通法上の可否を保証するものではありません。車体は長方形として接触を判定し、タイヤ・ミラー・車体形状、路面や速度の影響、左右のタイヤの角度差などは再現していません。表示される手順や数値は目安です。実際の運転では目視で安全を確認し、交通ルールに従ってください。</p>
   <!-- 作者名・連絡先（問い合わせ先）を入れる場合は、この下に <p class="small">…</p> を追加してください -->
 </main>
 <section class="about" aria-labelledby="aboutTtl">
+  <p class="about-eyebrow">はじめての方へ</p>
   <h2 id="aboutTtl">このサイトについて</h2>
   <p>駐車やハンドル操作に不安がある方が、実際の車に乗る前に「ハンドルをどれだけ切ると、車がどう動くか」を確かめられる練習サイトです。車庫入れ・駐車場からの出庫・縦列駐車・斜め駐車・Uターンを、ぶつけても大丈夫な画面の上で何度でも試せます。無料で、登録も不要です。</p>
   <h2>こんな方におすすめです</h2>
