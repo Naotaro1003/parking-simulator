@@ -40,3 +40,10 @@ html.dark .note,html.dark .site-foot{color:#8795a8}
 .doc .legend p{margin:4px 0}.doc .legend ul{margin:4px 0}
 html.dark .doc figure img{border-color:#303a49}html.dark .doc figcaption{color:#9aa7b8}
 html.dark .doc .legend{background:#1f2733;border-color:#33405a}
+.doc figure.tall img{max-width:340px}.doc figure.tall figcaption{max-width:440px}
+.guide-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0}
+a.guide-card{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid #d9dee7;border-radius:10px;background:#fff;color:inherit;text-decoration:none}
+a.guide-card:hover{border-color:#2f62b0}
+a.guide-card img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:6px}
+a.guide-card b{color:#2f62b0;font-size:16px}a.guide-card span{font-size:13px;color:#5b6676}
+html.dark a.guide-card{background:#1c222c;border-color:#303a49}html.dark a.guide-card b{color:#8db4f0}html.dark a.guide-card span{color:#9aa7b8}
